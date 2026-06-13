@@ -7,7 +7,7 @@ package com.tainted.mindgraph.graph;
  */
 public class MindNode {
 
-    private String id;        // 라벨 (예: "직장 상사")
+    private String id;        // 라벨 (예: "상사")
     private String group;
     private double intensity;
     private String sentiment;
