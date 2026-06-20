@@ -1,0 +1,6 @@
+{
+  "endpointId": "get-internal-graphs-diary-diaryid",
+  "testClassName": "GraphByDiaryTest",
+  "packageName": "io.graphrag.generated.mindgraph",
+  "authMode": "DISABLED"
+}

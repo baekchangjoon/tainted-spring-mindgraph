@@ -1,0 +1,24 @@
+{
+  "endpoints" : [ {
+    "endpointId" : "get-internal-graphs-diary-diaryid",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "heuristic" : 3
+    },
+    "solverRelevantMissed" : 0
+  }, {
+    "endpointId" : "get-internal-graphs-user-userid",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "heuristic" : 2
+    },
+    "solverRelevantMissed" : 0
+  } ],
+  "coveredAppBranches" : 0,
+  "totalAppBranches" : 28,
+  "coveredAppClasses" : [ ]
+}
