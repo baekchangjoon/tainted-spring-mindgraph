@@ -1,0 +1,6 @@
+{
+  "endpointId": "get-internal-graphs-user-userid",
+  "testClassName": "GraphByUserTest",
+  "packageName": "io.graphrag.generated.mindgraph",
+  "authMode": "DISABLED"
+}

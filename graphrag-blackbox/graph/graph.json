@@ -1,0 +1,224 @@
+{
+  "sutId" : "mindgraph",
+  "commitSha" : "unknown",
+  "endpoints" : [ {
+    "id" : "get-internal-graphs-diary-diaryid",
+    "httpMethod" : "GET",
+    "path" : "/internal/graphs/diary/{diaryId}",
+    "handlerClass" : "com.tainted.mindgraph.web.GraphController",
+    "handlerMethod" : "byDiary",
+    "params" : [ {
+      "name" : "diaryId",
+      "javaType" : "java.lang.String",
+      "kind" : "PATH"
+    } ],
+    "authRequired" : false
+  }, {
+    "id" : "get-internal-graphs-user-userid",
+    "httpMethod" : "GET",
+    "path" : "/internal/graphs/user/{userId}",
+    "handlerClass" : "com.tainted.mindgraph.web.GraphController",
+    "handlerMethod" : "byUser",
+    "params" : [ {
+      "name" : "userId",
+      "javaType" : "java.lang.String",
+      "kind" : "PATH"
+    } ],
+    "authRequired" : false
+  } ],
+  "paths" : [ {
+    "id" : "get-internal-graphs-diary-diaryid-s500-1",
+    "endpointId" : "get-internal-graphs-diary-diaryid",
+    "sampleInput" : {
+      "diaryId" : "probe-diaryId-95558"
+    },
+    "expectedStatus" : 500,
+    "sampleResponse" : {
+      "timestamp" : "2026-06-20T05:29:50.813+00:00",
+      "status" : 500,
+      "error" : "Internal Server Error",
+      "path" : "/internal/graphs/diary/probe-diaryId-95558"
+    },
+    "capturedSqlIds" : [ "sql-get-internal-graphs-diary-diaryid-s500-1-1" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "get-internal-graphs-diary-diaryid-s404-1",
+    "endpointId" : "get-internal-graphs-diary-diaryid",
+    "sampleInput" : { },
+    "expectedStatus" : 404,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Graph not found",
+      "status" : 404,
+      "detail" : "graph not found for diary: missing"
+    },
+    "capturedSqlIds" : [ "sql-get-internal-graphs-diary-diaryid-s404-1-1" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "get-internal-graphs-diary-diaryid-s404-2",
+    "endpointId" : "get-internal-graphs-diary-diaryid",
+    "sampleInput" : {
+      "diaryId" : ""
+    },
+    "expectedStatus" : 404,
+    "sampleResponse" : {
+      "timestamp" : "2026-06-20T05:29:51.569+00:00",
+      "status" : 404,
+      "error" : "Not Found",
+      "path" : "/internal/graphs/diary/"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "get-internal-graphs-user-userid-s404-1",
+    "endpointId" : "get-internal-graphs-user-userid",
+    "sampleInput" : {
+      "userId" : "probe-userId-95010"
+    },
+    "expectedStatus" : 404,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Graph not found",
+      "status" : 404,
+      "detail" : "no cached graph for user: probe-userId-95010"
+    },
+    "capturedSqlIds" : [ "sql-get-internal-graphs-user-userid-s404-1-1" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "get-internal-graphs-user-userid-s404-2",
+    "endpointId" : "get-internal-graphs-user-userid",
+    "sampleInput" : {
+      "userId" : ""
+    },
+    "expectedStatus" : 404,
+    "sampleResponse" : {
+      "timestamp" : "2026-06-20T05:29:53.476+00:00",
+      "status" : 404,
+      "error" : "Not Found",
+      "path" : "/internal/graphs/user/"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  } ],
+  "sql" : [ {
+    "id" : "sql-get-internal-graphs-diary-diaryid-s500-1-1",
+    "pathId" : "get-internal-graphs-diary-diaryid-s500-1",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select graphrecor0_.diary_id as diary_id1_0_0_, graphrecor0_.links_json as links_js2_0_0_, graphrecor0_.nodes_json as nodes_js3_0_0_, graphrecor0_.updated_at as updated_4_0_0_, graphrecor0_.user_id as user_id5_0_0_ from graph_record graphrecor0_ where graphrecor0_.diary_id=?",
+    "tableName" : "graph_record",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "diary_id",
+      "value" : "probe-diaryId-95558",
+      "origin" : "API_PARAM",
+      "table" : "graph_record"
+    } ]
+  }, {
+    "id" : "sql-get-internal-graphs-diary-diaryid-s404-1-1",
+    "pathId" : "get-internal-graphs-diary-diaryid-s404-1",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select graphrecor0_.diary_id as diary_id1_0_0_, graphrecor0_.links_json as links_js2_0_0_, graphrecor0_.nodes_json as nodes_js3_0_0_, graphrecor0_.updated_at as updated_4_0_0_, graphrecor0_.user_id as user_id5_0_0_ from graph_record graphrecor0_ where graphrecor0_.diary_id=?",
+    "tableName" : "graph_record",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "diary_id",
+      "value" : "missing",
+      "origin" : "LITERAL",
+      "table" : "graph_record"
+    } ]
+  }, {
+    "id" : "sql-get-internal-graphs-user-userid-s404-1-1",
+    "pathId" : "get-internal-graphs-user-userid-s404-1",
+    "sqlKind" : "GET",
+    "normalizedSql" : "GET mindgraph:latest:probe-userId-95010",
+    "tableName" : "",
+    "bindings" : [ ]
+  } ],
+  "tables" : [ {
+    "name" : "graph_record",
+    "columns" : [ {
+      "name" : "diary_id",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : true,
+      "autoIncrement" : false
+    }, {
+      "name" : "links_json",
+      "jdbcType" : "TEXT",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "nodes_json",
+      "jdbcType" : "TEXT",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "updated_at",
+      "jdbcType" : "TIMESTAMP",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "user_id",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    } ],
+    "foreignKeys" : [ ],
+    "uniqueKeys" : [ [ "diary_id" ] ]
+  } ],
+  "mappers" : [ ],
+  "httpCalls" : [ ],
+  "wsEndpoints" : [ ],
+  "wsExchanges" : [ ],
+  "kafkaConsumers" : [ {
+    "id" : "kafka-mindgraph-topics-diary-created",
+    "topic" : "${mindgraph.topics.diary-created}",
+    "groupId" : "${spring.kafka.consumer.group-id}",
+    "handlerClass" : "com.tainted.mindgraph.event.DiaryCreatedConsumer",
+    "handlerMethod" : "onMessage",
+    "payloadType" : "com.tainted.mindgraph.event.DiaryCreatedEvent"
+  } ],
+  "kafkaExchanges" : [ ],
+  "seeds" : [ {
+    "id" : "seed-get-internal-graphs-diary-diaryid-1",
+    "pathId" : null,
+    "table" : "graph_record",
+    "columns" : [ "diary_id", "links_json", "nodes_json", "updated_at", "user_id" ],
+    "values" : [ "probe-diaryId-95558", "probe", "probe", "2037-01-01T00:00", "probe" ]
+  } ],
+  "capturedEventEmits" : [ ]
+}
